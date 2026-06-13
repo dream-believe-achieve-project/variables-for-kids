@@ -137,14 +137,14 @@
         <div style="font-size:1.4rem;margin-bottom:6px">📦</div>
         <div style="font-weight:900;color:#0d47a1;font-size:.95rem">変数（へんすう）</div>
         <div style="font-size:.75rem;color:#1565c0;margin:4px 0">中身が変わる箱</div>
-        <div class="var-tag" style="margin-top:8px"><div class="vn">なまえ</div><div class="vv">"たろう"</div></div>
-        <div style="font-size:.72rem;color:#555;margin-top:6px">別の人のとき→ "はなこ"</div>
+        <div class="var-tag" style="margin-top:8px"><div class="vn">なまえ</div><div class="vv">'たろう'</div></div>
+        <div style="font-size:.72rem;color:#555;margin-top:6px">別の人のとき→ 'はなこ'</div>
       </div>
       <div style="background:#fff8f0;border:2px solid #e17055;border-radius:14px;padding:1rem;text-align:center">
         <div style="font-size:1.4rem;margin-bottom:6px">🔒</div>
         <div style="font-weight:900;color:#bf360c;font-size:.95rem">定数・リテラル</div>
         <div style="font-size:.75rem;color:#d84315;margin:4px 0">そのまま書く文字</div>
-        <div class="lit-tag" style="margin-top:8px">"こんにちは、"</div>
+        <div class="lit-tag" style="margin-top:8px">'こんにちは、'</div>
         <div style="font-size:.72rem;color:#555;margin-top:6px">いつも同じ文字</div>
       </div>
     </div>
@@ -160,18 +160,18 @@
     <div class="speech-box" id="box-concat"><div class="speech-text" id="txt-concat"></div><div class="speech-prog"><div class="prog-dots" id="dots-concat"></div><span id="prog-concat"></span></div><div style="margin-top:8px;display:flex;gap:8px"><button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button><button class="ctrl-btn" onclick="stopVoice('btn-concat','box-concat')">⏹ 止める</button></div></div>
     <div style="background:#f9f9f9;border-radius:14px;padding:1rem;margin:.5rem 0">
       <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">変数の中身</div>
-      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">"たろう"</div></div>
-      <div class="var-tag" style="margin-left:8px"><div class="vn">がくねん</div><div class="vv">"5"</div></div>
+      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">'たろう'</div></div>
+      <div class="var-tag" style="margin-left:8px"><div class="vn">がくねん</div><div class="vv">'5'</div></div>
       <div style="font-size:.75rem;font-weight:700;color:#888;margin:10px 0 6px">式（しき）</div>
       <div class="concat-row">
-        <div class="lit-tag">"こんにちは、"</div><div class="plus-tag">+</div>
+        <div class="lit-tag">'こんにちは、'</div><div class="plus-tag">+</div>
         <div class="var-tag"><div class="vn">なまえ</div></div><div class="plus-tag">+</div>
-        <div class="lit-tag">"さんは"</div><div class="plus-tag">+</div>
+        <div class="lit-tag">'さんは'</div><div class="plus-tag">+</div>
         <div class="var-tag"><div class="vn">がくねん</div></div><div class="plus-tag">+</div>
-        <div class="lit-tag">"年生です！"</div>
+        <div class="lit-tag">'年生です！'</div>
       </div>
       <div style="font-size:.75rem;font-weight:700;color:#888;margin:10px 0 4px">結果</div>
-      <div class="result-tag">"こんにちは、たろうさんは5年生です！"</div>
+      <div class="result-tag">'こんにちは、たろうさんは5年生です！'</div>
     </div>
     <div style="margin-top:.75rem">
       <div style="font-size:.78rem;font-weight:700;color:#888;margin-bottom:6px">名前と学年を変えてみよう</div>
@@ -180,7 +180,7 @@
         <input id="demo-grade" type="text" maxlength="2" placeholder="5" style="width:55px;padding:6px 10px;font-size:.9rem;border:2px solid #ccc;border-radius:8px;outline:none" oninput="updateDemo()">
         <span style="font-size:.8rem;color:#888">年生</span>
       </div>
-      <div class="result-tag" id="demo-result" style="margin-top:8px;display:block">"こんにちは、たろうさんは5年生です！"</div>
+      <div class="result-tag" id="demo-result" style="margin-top:8px;display:block">'こんにちは、たろうさんは5年生です！'</div>
     </div>
   </div>
 
@@ -194,7 +194,7 @@
     <div class="speech-box" id="box-hankaku"><div class="speech-text" id="txt-hankaku"></div><div class="speech-prog"><div class="prog-dots" id="dots-hankaku"></div><span id="prog-hankaku"></span></div><div style="margin-top:8px;display:flex;gap:8px"><button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button><button class="ctrl-btn" onclick="stopVoice('btn-hankaku','box-hankaku')">⏹ 止める</button></div></div>
 
     <div class="danger-section">
-      <h3>⚠️ プラスとダブルクォートは 半角 で書かないとエラー！</h3>
+      <h3>⚠️ プラスとシングルクォートは 半角 で書かないとエラー！</h3>
       <div class="compare-grid">
         <div class="cmp-col cmp-ng">
           <div class="cmp-label">❌ 全角（エラー）</div>
@@ -208,13 +208,13 @@
         </div>
         <div class="cmp-col cmp-ng">
           <div class="cmp-label">❌ 全角（エラー）</div>
-          <div class="cmp-char" style="font-size:1.5rem">"テキスト"</div>
-          <div class="cmp-note">全角クォート<br>プログラムでは使えない</div>
+          <div class="cmp-char" style="font-size:1.5rem">'テキスト'</div>
+          <div class="cmp-note">全角シングルクォート<br>プログラムでは使えない</div>
         </div>
         <div class="cmp-col cmp-ok">
           <div class="cmp-label">✅ 半角（OK！）</div>
-          <div class="cmp-char" style="font-size:1.5rem">"テキスト"</div>
-          <div class="cmp-note">半角クォート<br>これを使おう</div>
+          <div class="cmp-char" style="font-size:1.5rem">'テキスト'</div>
+          <div class="cmp-note">半角シングルクォート<br>これを使おう</div>
         </div>
       </div>
       <div class="key-tip">
@@ -232,8 +232,8 @@
         <div class="checker-msg" id="chk-plus-msg"></div>
       </div>
       <div class="checker-row">
-        <div class="checker-q">② 半角の " を打つ</div>
-        <input class="checker-input" id="chk-quote" maxlength="1" placeholder='"' oninput="checkQuote()">
+        <div class="checker-q">② 半角の ' を打つ</div>
+        <input class="checker-input" id="chk-quote" maxlength="1" placeholder="'" oninput="checkQuote()">
         <div class="checker-msg" id="chk-quote-msg"></div>
       </div>
     </div>
@@ -246,7 +246,7 @@
 
     <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:2px">Q1</div>
     <div class="code-line">
-      <span class="ck">print</span>(<span class="cs">"こんにちは、"</span>
+      <span class="ck">print</span>(<span class="cs">'こんにちは、'</span>
       <input class="blank-in" id="b1" maxlength="1" oninput="chkB('b1','h1')">
       <span class="cv">namae</span>)
     </div>
@@ -256,7 +256,7 @@
     <div class="code-line">
       message = <span class="cv">nenrei</span>
       <input class="blank-in" id="b2" maxlength="1" oninput="chkB('b2','h2')">
-      <span class="cs">"さいです"</span>
+      <span class="cs">'さいです'</span>
     </div>
     <div class="err-hint" id="h2"></div>
 
@@ -264,10 +264,10 @@
     <div class="code-line">
       <span class="ck">print</span>(<span class="cv">gakkou</span>
       <input class="blank-in" id="b3" maxlength="1" oninput="chkB('b3','h3')">
-      <span class="cs">"の"</span>
+      <span class="cs">'の'</span>
       <input class="blank-in" id="b4" maxlength="1" oninput="chkB('b4','h3')">
       <span class="cv">gakunen</span>
-      <span class="cs">"年生"</span>)
+      <span class="cs">'年生'</span>)
     </div>
     <div class="err-hint" id="h3"></div>
 
@@ -282,23 +282,23 @@
 
     <div style="background:#f0f4ff;border-radius:12px;padding:10px;margin-bottom:.75rem">
       <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">変数の中身</div>
-      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">"みき"</div></div>
-      <div class="var-tag" style="margin-left:6px"><div class="vn">がっこう</div><div class="vv">"さくら小学校"</div></div>
-      <div class="var-tag" style="margin-left:6px"><div class="vn">がくねん</div><div class="vv">"5"</div></div>
+      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">'みき'</div></div>
+      <div class="var-tag" style="margin-left:6px"><div class="vn">がっこう</div><div class="vv">'さくら小学校'</div></div>
+      <div class="var-tag" style="margin-left:6px"><div class="vn">がくねん</div><div class="vv">'5'</div></div>
     </div>
     <div style="background:#f5f5f5;border-radius:12px;padding:10px;margin-bottom:.75rem">
       <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:4px">目標の文字列</div>
-      <div class="result-tag">"みきさんはさくら小学校の5年生です。"</div>
+      <div class="result-tag">'みきさんはさくら小学校の5年生です。'</div>
     </div>
 
     <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">使えるブロック（クリックして追加）</div>
     <div class="blocks-area" id="blks">
       <div class="blk blk-v" id="blk-0" onclick="addBlk('なまえ','みき','v',0)">なまえ</div>
-      <div class="blk blk-l" id="blk-1" onclick="addBlk('&quot;さんは&quot;','さんは','l',1)">"さんは"</div>
+      <div class="blk blk-l" id="blk-1" onclick="addBlk('&#39;さんは&#39;','さんは','l',1)">'さんは'</div>
       <div class="blk blk-v" id="blk-2" onclick="addBlk('がっこう','さくら小学校','v',2)">がっこう</div>
-      <div class="blk blk-l" id="blk-3" onclick="addBlk('&quot;の&quot;','の','l',3)">"の"</div>
+      <div class="blk blk-l" id="blk-3" onclick="addBlk('&#39;の&#39;','の','l',3)">'の'</div>
       <div class="blk blk-v" id="blk-4" onclick="addBlk('がくねん','5','v',4)">がくねん</div>
-      <div class="blk blk-l" id="blk-5" onclick="addBlk('&quot;年生です。&quot;','年生です。','l',5)">"年生です。"</div>
+      <div class="blk blk-l" id="blk-5" onclick="addBlk('&#39;年生です。&#39;','年生です。','l',5)">'年生です。'</div>
     </div>
 
     <div style="font-size:.75rem;font-weight:700;color:#888;margin:.75rem 0 4px">組み立てた式</div>
@@ -341,7 +341,7 @@ const SCRIPTS={
     '「こんにちは、」プラス「なまえ」と書くと…',
     '「こんにちは、たろう」という文字が完成します！',
     'ここで大切なポイントがあります！',
-    'プラス記号と、文字を囲むダブルクォーテーションは、かならず半角で書かないといけません。',
+    'プラス記号と、文字を囲むシングルクォーテーションは、かならず半角で書かないといけません。',
     '全角で書いてしまうと、プログラムがエラーになってしまいます。',
     'いっしょに練習していきましょう！',
   ],
@@ -350,7 +350,7 @@ const SCRIPTS={
     '変数は、中身が変わる箱です。',
     'たとえば「なまえ」という変数には、今日は「たろう」が入っています。',
     'でも別の人のときは「はなこ」に変わります。',
-    '一方、ダブルクォーテーションで囲んだ文字、たとえば「こんにちは、」や「さん」は…',
+    '一方、シングルクォーテーションで囲んだ文字、たとえば「こんにちは、」や「さん」は…',
     'リテラル、または定数といいます。いつも同じ文字です。',
     '変数とリテラルをプラスでつなぐのが、文字連結です！',
   ],
@@ -367,7 +367,7 @@ const SCRIPTS={
     'キーボードには、見た目のにた文字が2種類あります。',
     'プログラムで使うプラスは、細い半角のプラスです。',
     '全角のプラスを使うと、エラーになってしまいます。',
-    'ダブルクォーテーションも同じで、必ず半角のものを使います。',
+    'シングルクォーテーションも同じで、必ず半角のものを使います。',
     '日本語入力モードのまま打つと、全角になりやすいので注意しましょう。',
     'Macなら「英数」キー、Windowsなら「半角・全角」キーを押してから入力しよう！',
     'これを守るだけで、エラーがグッと減りますよ！',
@@ -494,7 +494,7 @@ function finishVoice(){
 function updateDemo(){
   const n=document.getElementById('demo-name').value||'たろう';
   const g=document.getElementById('demo-grade').value||'5';
-  document.getElementById('demo-result').textContent='"こんにちは、'+n+'さんは'+g+'年生です！"';
+  document.getElementById('demo-result').textContent=`'こんにちは、${n}さんは${g}年生です！'`;
 }
 
 function checkPlus(){
@@ -509,9 +509,9 @@ function checkQuote(){
   const el=document.getElementById('chk-quote'),msg=document.getElementById('chk-quote-msg'),v=el.value;
   if(!v){el.className='checker-input';msg.textContent='';return}
   const c=v.charCodeAt(0);
-  if(c===34){el.className='checker-input ok-in';msg.className='checker-msg ok-m';msg.textContent='✅ せいかい！半角の " だよ'}
-  else if(c===8220||c===8221||c===65282||c===12300||c===12301){el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ 全角クォートだよ。英数モードで打ってみよう'}
-  else{el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ " を1文字打ってみよう'}
+  if(c===39){el.className='checker-input ok-in';msg.className='checker-msg ok-m';msg.textContent="✅ せいかい！半角の ' だよ"}
+  else if(c===8216||c===8217||c===65287||c===12300||c===12301){el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent="❌ 全角クォートだよ。英数モードで打ってみよう"}
+  else{el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent="❌ ' を1文字打ってみよう"}
 }
 
 function chkB(id,hintId){
@@ -543,7 +543,7 @@ function renderEx2(){
   if(!ex2Pieces.length){fa.innerHTML='<span style="color:#aaa;font-size:.82rem">ブロックをクリックして追加しよう</span>';rp.textContent='';fb.textContent='';return}
   fa.innerHTML=ex2Pieces.map((p,i)=>(i?'<span class="fp fp-p">+</span>':'')+'<span class="fp '+(p.type==='v'?'fp-v':'fp-l')+'">'+p.label+'</span>').join('');
   const result=ex2Pieces.map(p=>p.value).join('');
-  rp.textContent='"'+result+'"';
+  rp.textContent="'"+result+"'";
   if(result===EX2_TARGET){fb.className='fb fb-ok';fb.textContent='🎉 せいかい！+ でちゃんとつながったね！'}
   else{fb.textContent=''}
 }
@@ -562,16 +562,16 @@ function updateProfile(){
   const msg='こんにちは！わたしは'+n+'です。'+g+'年生で、すきな教科は'+s+'です。すきな食べ物は'+f+'です！';
   document.getElementById('profile-code').innerHTML=
     '<span style="color:#78909c"># 変数に代入</span>\n'+
-    '<span style="color:#82b1ff">namae</span>    = <span style="color:#c5e1a5">"'+esc(n)+'"</span>\n'+
-    '<span style="color:#82b1ff">gakunen</span>  = <span style="color:#c5e1a5">"'+esc(g)+'"</span>\n'+
-    '<span style="color:#82b1ff">kamoku</span>   = <span style="color:#c5e1a5">"'+esc(s)+'"</span>\n'+
-    '<span style="color:#82b1ff">tabemono</span> = <span style="color:#c5e1a5">"'+esc(f)+'"</span>\n\n'+
+    `<span style="color:#82b1ff">namae</span>    = <span style="color:#c5e1a5">'${esc(n)}'</span>\n`+
+    `<span style="color:#82b1ff">gakunen</span>  = <span style="color:#c5e1a5">'${esc(g)}'</span>\n`+
+    `<span style="color:#82b1ff">kamoku</span>   = <span style="color:#c5e1a5">'${esc(s)}'</span>\n`+
+    `<span style="color:#82b1ff">tabemono</span> = <span style="color:#c5e1a5">'${esc(f)}'</span>\n\n`+
     '<span style="color:#78909c"># 文字連結して表示（+ は半角！）</span>\n'+
     '<span style="color:#80cbc4">print</span>(\n'+
-    '    <span style="color:#c5e1a5">"こんにちは！わたしは"</span> + <span style="color:#82b1ff">namae</span> + <span style="color:#c5e1a5">"です。"</span>\n'+
-    '    + <span style="color:#82b1ff">gakunen</span> + <span style="color:#c5e1a5">"年生で、すきな教科は"</span>\n'+
-    '    + <span style="color:#82b1ff">kamoku</span> + <span style="color:#c5e1a5">"です。すきな食べ物は"</span>\n'+
-    '    + <span style="color:#82b1ff">tabemono</span> + <span style="color:#c5e1a5">"です！"</span>\n)';
+    "    <span style=\"color:#c5e1a5\">'こんにちは！わたしは'</span> + <span style=\"color:#82b1ff\">namae</span> + <span style=\"color:#c5e1a5\">'です。'</span>\n"+
+    "    + <span style=\"color:#82b1ff\">gakunen</span> + <span style=\"color:#c5e1a5\">'年生で、すきな教科は'</span>\n"+
+    "    + <span style=\"color:#82b1ff\">kamoku</span> + <span style=\"color:#c5e1a5\">'です。すきな食べ物は'</span>\n"+
+    "    + <span style=\"color:#82b1ff\">tabemono</span> + <span style=\"color:#c5e1a5\">'です！'</span>\n)";
   document.getElementById('profile-result').textContent=msg;
 }
 updateProfile();
