@@ -323,6 +323,9 @@
     <div class="code-block" id="profile-code"></div>
     <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:4px">出力されるメッセージ</div>
     <div class="profile-result" id="profile-result"></div>
+    <button class="voice-btn" id="btn-profile" onclick="readProfile()" style="margin-top:.75rem">
+      🔊 プロフィールを読み上げる！
+    </button>
   </div>
 
   <div style="text-align:center;padding:2rem 0;color:#aaa;font-size:.82rem">
@@ -574,6 +577,29 @@ function updateProfile(){
     "    + <span style=\"color:#82b1ff\">tabemono</span> + <span style=\"color:#c5e1a5\">'です！'</span>\n)";
   document.getElementById('profile-result').textContent=msg;
 }
+function readProfile(){
+  if(!window.speechSynthesis){alert('このブラウザでは音声が使えません');return}
+  const btn=document.getElementById('btn-profile');
+  const txt=document.getElementById('profile-result').textContent;
+  if(btn.classList.contains('speaking')){
+    window.speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    btn.textContent='🔊 プロフィールを読み上げる！';
+    return;
+  }
+  if(state.key){stopVoice(state.btnId,state.boxId)}
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='ja-JP';u.rate=0.78;u.pitch=1.1;
+  const jv=getBestJaVoice();
+  if(jv)u.voice=jv;
+  btn.classList.add('speaking');
+  btn.textContent='🔴 読み上げ中… (クリックで停止)';
+  u.onend=()=>{btn.classList.remove('speaking');btn.textContent='🔁 もう一度読み上げる'};
+  u.onerror=()=>{btn.classList.remove('speaking');btn.textContent='🔊 プロフィールを読み上げる！'};
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
 updateProfile();
 updateDemo();
 </script>
