@@ -16,8 +16,20 @@
     .sec-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
     .sec-head h2{font-size:1.1rem;font-weight:900}
     .sec-head .sub{font-size:.78rem;color:#888;margin-top:2px}
-    .voice-btn{display:inline-flex;align-items:center;gap:6px;background:#6c5ce7;color:white;border:none;border-radius:20px;padding:6px 16px;font-size:.82rem;font-weight:700;cursor:pointer;margin-bottom:1rem;transition:opacity .2s}
-    .voice-btn.active{background:#a29bfe;animation:pulse 1.2s ease infinite}
+    .voice-btn{display:inline-flex;align-items:center;gap:6px;background:#6c5ce7;color:white;border:none;border-radius:20px;padding:8px 18px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:.4rem;transition:background .2s}
+    .voice-btn.speaking{background:#e17055}
+    .voice-btn.paused{background:#f0a500;color:#fff}
+    .speech-box{background:#fff;border:2.5px solid #6c5ce7;border-radius:16px;padding:14px 16px;margin:.4rem 0 .75rem;position:relative;display:none}
+    .speech-box::before{content:'';position:absolute;top:-12px;left:22px;border:6px solid transparent;border-bottom-color:#6c5ce7}
+    .speech-box::after{content:'';position:absolute;top:-9px;left:23px;border:5px solid transparent;border-bottom-color:#fff}
+    .speech-text{font-size:1.05rem;font-weight:700;color:#2d3436;line-height:1.65;min-height:1.7em}
+    .speech-prog{font-size:.72rem;color:#a29bfe;margin-top:6px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .prog-dots{display:flex;gap:4px}
+    .prog-dot{width:8px;height:8px;border-radius:50%;background:#e0e0e0;transition:background .3s}
+    .prog-dot.done{background:#a29bfe}
+    .prog-dot.current{background:#6c5ce7;transform:scale(1.3)}
+    .ctrl-btn{padding:3px 12px;font-size:.75rem;font-weight:700;border:2px solid #6c5ce7;border-radius:12px;background:white;color:#6c5ce7;cursor:pointer;transition:background .15s,color .15s}
+    .ctrl-btn:hover{background:#6c5ce7;color:white}
     @keyframes pulse{50%{opacity:.65}}
     .var-tag{display:inline-flex;border-radius:8px;overflow:hidden;border:2px solid #0984e3;font-family:monospace;font-size:.88rem;vertical-align:middle;margin:2px}
     .var-tag .vn{background:#0984e3;color:white;padding:3px 7px;font-weight:700}
@@ -94,9 +106,20 @@
 <header>
   <h1>🔗 もじ連結をたいけんしよう！</h1>
   <p>小学5年生向け・変数と定数をプラスでつなごう</p>
-  <button class="voice-btn" id="btn-intro" onclick="playVoice('intro',this)" style="margin-top:.8rem">
+  <button class="voice-btn" id="btn-intro" onclick="toggleVoice('intro','btn-intro','box-intro')" style="margin-top:.8rem">
     🔊 まず音声で説明を聞こう！
   </button>
+  <div class="speech-box" id="box-intro">
+    <div class="speech-text" id="txt-intro"></div>
+    <div class="speech-prog">
+      <div class="prog-dots" id="dots-intro"></div>
+      <span id="prog-intro"></span>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:8px">
+      <button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button>
+      <button class="ctrl-btn" onclick="stopVoice('btn-intro','box-intro')">⏹ 止める</button>
+    </div>
+  </div>
 </header>
 
 <div class="container">
@@ -107,7 +130,8 @@
       <div class="sec-icon">📦</div>
       <div><h2>変数と定数のちがい</h2><div class="sub">もう一度確認しておこう</div></div>
     </div>
-    <button class="voice-btn" onclick="playVoice('hensuu',this)">🔊 説明を聞く</button>
+    <button class="voice-btn" id="btn-hensuu" onclick="toggleVoice('hensuu','btn-hensuu','box-hensuu')">🔊 説明を聞く</button>
+    <div class="speech-box" id="box-hensuu"><div class="speech-text" id="txt-hensuu"></div><div class="speech-prog"><div class="prog-dots" id="dots-hensuu"></div><span id="prog-hensuu"></span></div><div style="margin-top:8px;display:flex;gap:8px"><button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button><button class="ctrl-btn" onclick="stopVoice('btn-hensuu','box-hensuu')">⏹ 止める</button></div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div style="background:#e3f2fd;border:2px solid #0984e3;border-radius:14px;padding:1rem;text-align:center">
         <div style="font-size:1.4rem;margin-bottom:6px">📦</div>
@@ -132,7 +156,8 @@
       <div class="sec-icon">🔗</div>
       <div><h2>+ でつなぐ！もじ連結</h2><div class="sub">変数と定数を半角の + でくっつけよう</div></div>
     </div>
-    <button class="voice-btn" onclick="playVoice('concat',this)">🔊 説明を聞く</button>
+    <button class="voice-btn" id="btn-concat" onclick="toggleVoice('concat','btn-concat','box-concat')">🔊 説明を聞く</button>
+    <div class="speech-box" id="box-concat"><div class="speech-text" id="txt-concat"></div><div class="speech-prog"><div class="prog-dots" id="dots-concat"></div><span id="prog-concat"></span></div><div style="margin-top:8px;display:flex;gap:8px"><button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button><button class="ctrl-btn" onclick="stopVoice('btn-concat','box-concat')">⏹ 止める</button></div></div>
     <div style="background:#f9f9f9;border-radius:14px;padding:1rem;margin:.5rem 0">
       <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">変数の中身</div>
       <div class="var-tag"><div class="vn">なまえ</div><div class="vv">"たろう"</div></div>
@@ -165,7 +190,8 @@
       <div class="sec-icon">⚠️</div>
       <div><h2 style="color:#c62828">半角と全角の落とし穴</h2><div class="sub">エラーの原因 第1位！ここ超重要</div></div>
     </div>
-    <button class="voice-btn" onclick="playVoice('hanKaku',this)">🔊 ここ重要！音声で聞こう</button>
+    <button class="voice-btn" id="btn-hankaku" onclick="toggleVoice('hankaku','btn-hankaku','box-hankaku')">🔊 ここ重要！音声で聞こう</button>
+    <div class="speech-box" id="box-hankaku"><div class="speech-text" id="txt-hankaku"></div><div class="speech-prog"><div class="prog-dots" id="dots-hankaku"></div><span id="prog-hankaku"></span></div><div style="margin-top:8px;display:flex;gap:8px"><button class="ctrl-btn" onclick="pauseResume()">⏸ 一時停止 / 再生</button><button class="ctrl-btn" onclick="stopVoice('btn-hankaku','box-hankaku')">⏹ 止める</button></div></div>
 
     <div class="danger-section">
       <h3>⚠️ プラスとダブルクォートは 半角 で書かないとエラー！</h3>
@@ -307,34 +333,162 @@
 
 <script>
 const SCRIPTS={
-  intro:'みなさん、こんにちは！今日は、文字連結を学びましょう。文字連結とは、変数やリテラルをプラス記号でつなぎ合わせることです。たとえば、変数のなまえに、たろうが入っているとき。こんにちは、プラス、なまえと書くと、こんにちはたろうという文字ができます。大切なポイントがあります！プラス記号と、文字を囲むダブルクォーテーションは、かならず半角で書かないといけません。全角で書いてしまうと、プログラムがエラーになります。一緒に練習していきましょう！',
-  hensuu:'変数は、中身が変わる箱です。なまえという変数には今日はたろうが入っていますが、別の人のときはちがう名前になります。一方、ダブルクォーテーションで囲んだ文字、こんにちはとか、さんとかは、リテラルといいます。書いた通りの文字です。変数とリテラルをプラスでつなぐのが、文字連結です。',
-  concat:'文字連結は、プラス記号でつなぎます。こんにちはカンマ、プラス、なまえ、プラス、さんと書くと、それぞれの文字が一つにつながります。プラスの前後にスペースを入れても入れなくても結果は同じですが、スペースを入れると読みやすくなります。',
-  hanKaku:'半角と全角の違いをしっかり覚えましょう。キーボードには見た目のにた文字が2種類あります。プログラムで使うプラスは、細い半角のプラスです。全角のプラスはエラーになります。ダブルクォーテーションも同じで、半角のものを使います。日本語入力モードのまま打つと全角になりやすいので、必ず英数モードにしてから入力しましょう。Macなら英数キー、Windowsなら半角全角キーです！',
+  intro:[
+    'みなさん、こんにちは！',
+    '今日は「もじ連結」を学びましょう。',
+    'もじ連結とは、変数やリテラルをプラス記号でつなぎ合わせることです。',
+    'たとえば、変数の「なまえ」に「たろう」が入っているとき…',
+    '「こんにちは、」プラス「なまえ」と書くと…',
+    '「こんにちは、たろう」という文字が完成します！',
+    'ここで大切なポイントがあります！',
+    'プラス記号と、文字を囲むダブルクォーテーションは、かならず半角で書かないといけません。',
+    '全角で書いてしまうと、プログラムがエラーになってしまいます。',
+    'いっしょに練習していきましょう！',
+  ],
+  hensuu:[
+    '変数と定数のちがいを確認しましょう。',
+    '変数は、中身が変わる箱です。',
+    'たとえば「なまえ」という変数には、今日は「たろう」が入っています。',
+    'でも別の人のときは「はなこ」に変わります。',
+    '一方、ダブルクォーテーションで囲んだ文字、たとえば「こんにちは、」や「さん」は…',
+    'リテラル、または定数といいます。いつも同じ文字です。',
+    '変数とリテラルをプラスでつなぐのが、文字連結です！',
+  ],
+  concat:[
+    'もじ連結は、プラス記号でつなぎます。',
+    'たとえば、「こんにちは、」プラス「なまえ」プラス「さん」と書くと…',
+    'それぞれの文字が一つにつながります。',
+    'プラスの前後にスペースを入れても入れなくても結果は同じですが…',
+    'スペースを入れると、コードが読みやすくなりますよ。',
+    'ぜひ試してみてね！',
+  ],
+  hankaku:[
+    'ここはとても重要です！しっかり聞いてください。',
+    'キーボードには、見た目のにた文字が2種類あります。',
+    'プログラムで使うプラスは、細い半角のプラスです。',
+    '全角のプラスを使うと、エラーになってしまいます。',
+    'ダブルクォーテーションも同じで、必ず半角のものを使います。',
+    '日本語入力モードのまま打つと、全角になりやすいので注意しましょう。',
+    'Macなら「英数」キー、Windowsなら「半角・全角」キーを押してから入力しよう！',
+    'これを守るだけで、エラーがグッと減りますよ！',
+  ],
 };
 
 let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()}
 if(window.speechSynthesis){
-  window.speechSynthesis.onvoiceschanged=()=>{voices=window.speechSynthesis.getVoices()};
-  setTimeout(()=>{voices=window.speechSynthesis.getVoices()},200);
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+  setTimeout(loadVoices,300);
 }
-let activeBtn=null;
-function playVoice(key,btn){
+
+function getBestJaVoice(){
+  const pref=['Kyoko','O-Ren','Otoya','Google 日本語','Google Japanese'];
+  for(const p of pref){const v=voices.find(v=>v.name.includes(p));if(v)return v}
+  return voices.find(v=>v.lang.startsWith('ja'))||null;
+}
+
+let state={key:null,btnId:null,boxId:null,idx:0,paused:false};
+
+function toggleVoice(key,btnId,boxId){
   if(!window.speechSynthesis){alert('このブラウザでは音声が使えません');return}
-  window.speechSynthesis.cancel();
-  if(activeBtn){activeBtn.classList.remove('active');activeBtn.textContent=activeBtn._orig;activeBtn._handler&&(activeBtn.onclick=activeBtn._handler)}
-  const u=new SpeechSynthesisUtterance(SCRIPTS[key]);
-  u.lang='ja-JP';u.rate=0.88;u.pitch=1.05;
-  const jv=voices.find(v=>v.lang.startsWith('ja'));
+  if(state.key===key&&!state.paused){stopVoice(btnId,boxId);return}
+  if(state.key&&state.key!==key){stopVoice(state.btnId,state.boxId)}
+  state={key,btnId,boxId,idx:0,paused:false};
+  document.getElementById(boxId).style.display='block';
+  buildDots(key,boxId);
+  speakNext();
+}
+
+function buildDots(key,boxId){
+  const n=SCRIPTS[key].length;
+  const dotsId='dots-'+boxId.replace('box-','');
+  const el=document.getElementById(dotsId);
+  if(!el)return;
+  el.innerHTML=SCRIPTS[key].map((_,i)=>'<div class="prog-dot" id="dot-'+boxId+'-'+i+'"></div>').join('');
+}
+
+function updateDots(){
+  const key=state.key,boxId=state.boxId,idx=state.idx;
+  if(!key)return;
+  SCRIPTS[key].forEach((_,i)=>{
+    const d=document.getElementById('dot-'+boxId+'-'+i);
+    if(!d)return;
+    d.className='prog-dot'+(i<idx?' done':i===idx?' current':'');
+  });
+}
+
+const BTN_LABELS={
+  'btn-intro':'🔊 まず音声で説明を聞こう！',
+  'btn-hensuu':'🔊 説明を聞く',
+  'btn-concat':'🔊 説明を聞く',
+  'btn-hankaku':'🔊 ここ重要！音声で聞こう',
+};
+
+function speakNext(){
+  if(!state.key)return;
+  const sentences=SCRIPTS[state.key];
+  if(state.idx>=sentences.length){finishVoice();return}
+  const txt=sentences[state.idx];
+  const boxKey=state.boxId.replace('box-','');
+  const te=document.getElementById('txt-'+boxKey);
+  const pe=document.getElementById('prog-'+boxKey);
+  if(te)te.textContent=txt;
+  if(pe)pe.textContent=(state.idx+1)+' / '+sentences.length;
+  updateDots();
+
+  const btn=document.getElementById(state.btnId);
+  if(btn){btn.classList.add('speaking');btn.classList.remove('paused');btn.textContent='🔴 話し中… (クリックで停止)'}
+
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='ja-JP';u.rate=0.78;u.pitch=1.08;
+  const jv=getBestJaVoice();
   if(jv)u.voice=jv;
-  btn._orig=btn.textContent;
-  btn._handler=btn.onclick;
-  btn.classList.add('active');
-  btn.textContent='🔊 話し中… (クリックで停止)';
-  activeBtn=btn;
-  btn.onclick=()=>{window.speechSynthesis.cancel();btn.classList.remove('active');btn.textContent=btn._orig;btn.onclick=btn._handler;activeBtn=null};
-  u.onend=()=>{if(activeBtn===btn){btn.classList.remove('active');btn.textContent=btn._orig;btn.onclick=btn._handler;activeBtn=null}};
+  u.onend=()=>{
+    if(!state.key)return;
+    state.idx++;
+    setTimeout(()=>{if(state.key&&!state.paused)speakNext()},320);
+  };
+  window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
+}
+
+function pauseResume(){
+  if(!state.key)return;
+  if(state.paused){
+    state.paused=false;
+    window.speechSynthesis.resume();
+    const btn=document.getElementById(state.btnId);
+    if(btn){btn.classList.add('speaking');btn.classList.remove('paused');btn.textContent='🔴 話し中… (クリックで停止)'}
+  } else {
+    state.paused=true;
+    window.speechSynthesis.pause();
+    const btn=document.getElementById(state.btnId);
+    if(btn){btn.classList.remove('speaking');btn.classList.add('paused');btn.textContent='⏸ 一時停止中'}
+  }
+}
+
+function stopVoice(btnId,boxId){
+  window.speechSynthesis.cancel();
+  const btn=document.getElementById(btnId||state.btnId);
+  const box=document.getElementById(boxId||state.boxId);
+  if(btn){btn.classList.remove('speaking','paused');btn.textContent=BTN_LABELS[btn.id]||'🔊 説明を聞く'}
+  if(box)box.style.display='none';
+  state={key:null,btnId:null,boxId:null,idx:0,paused:false};
+}
+
+function finishVoice(){
+  const btn=document.getElementById(state.btnId);
+  const boxKey=state.boxId.replace('box-','');
+  const te=document.getElementById('txt-'+boxKey);
+  const pe=document.getElementById('prog-'+boxKey);
+  if(te)te.textContent='✅ 説明おわり！下の練習をやってみよう';
+  if(pe)pe.textContent='';
+  if(btn){btn.classList.remove('speaking','paused');btn.textContent='🔁 もう一度聞く'}
+  SCRIPTS[state.key].forEach((_,i)=>{
+    const d=document.getElementById('dot-'+state.boxId+'-'+i);
+    if(d)d.className='prog-dot done';
+  });
+  state={key:null,btnId:null,boxId:null,idx:0,paused:false};
 }
 
 function updateDemo(){
