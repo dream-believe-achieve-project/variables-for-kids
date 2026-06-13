@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>へんすうをたいけんしよう！</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Noto Sans JP', sans-serif;
+      background: #fff8f0;
+      color: #333;
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: #ff6b35;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+    }
+    header h1 { font-size: clamp(1.6rem, 5vw, 2.8rem); font-weight: 900; letter-spacing: 0.05em; }
+    header p { font-size: 1rem; margin-top: 0.5rem; opacity: 0.9; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 0 1rem; }
+
+    /* concept card */
+    .concept {
+      background: white;
+      border: 3px solid #ff6b35;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .concept h2 { font-size: 1.4rem; color: #ff6b35; margin-bottom: 1rem; }
+    .concept-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .concept-box {
+      background: #fff3e0;
+      border: 3px solid #ff9800;
+      border-radius: 14px;
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e65100;
+      min-width: 100px;
+      text-align: center;
+    }
+    .concept-arrow { font-size: 2rem; color: #ff6b35; }
+
+    /* section cards */
+    .section {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-icon {
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+    .section h2 { font-size: 1.25rem; font-weight: 900; }
+    .section .sub { font-size: 0.85rem; color: #777; margin-top: 0.2rem; }
+
+    /* variable box visual */
+    .var-display {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 1rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #ddd;
+      transition: border-color 0.3s;
+    }
+    .var-display.active { border-color: #4caf50; }
+    .var-label {
+      background: #37474f;
+      color: white;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .var-eq {
+      background: #546e7a;
+      color: #cfd8dc;
+      padding: 0.6rem 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+    .var-value {
+      flex: 1;
+      background: #e8f5e9;
+      padding: 0.6rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2e7d32;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      transition: background 0.3s;
+    }
+    .var-value.flash {
+      background: #c8e6c9;
+      animation: flashAnim 0.5s ease;
+    }
+    @keyframes flashAnim {
+      0% { background: #a5d6a7; transform: scale(1.02); }
+      100% { background: #e8f5e9; transform: scale(1); }
+    }
+
+    /* input row */
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+    input[type="text"], input[type="number"] {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.6rem 0.8rem;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #ff6b35; }
+
+    /* buttons */
+    .btn {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-orange { background: #ff6b35; color: white; }
+    .btn-green  { background: #43a047; color: white; }
+    .btn-blue   { background: #1976d2; color: white; font-size: 1.4rem; padding: 0.6rem 1.4rem; }
+    .btn-pink   { background: #e91e63; color: white; }
+    .btn-gray   { background: #90a4ae; color: white; }
+
+    /* output bubble */
+    .output-bubble {
+      background: #fffde7;
+      border: 2px solid #fbc02d;
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f57f17;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* flow steps */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #555;
+      border: 2px solid #e0e0e0;
+    }
+    .flow-step.active {
+      background: #e3f2fd;
+      border-color: #1976d2;
+      color: #1565c0;
+    }
+    .flow-arrow { color: #aaa; font-size: 1.2rem; }
+
+    /* counter section */
+    .counter-display {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f3e5f5;
+      border-radius: 16px;
+      margin: 0.75rem 0;
+    }
+    .counter-num {
+      font-size: 5rem;
+      font-weight: 900;
+      color: #7b1fa2;
+      line-height: 1;
+      font-family: 'Courier New', monospace;
+      transition: transform 0.15s;
+    }
+    .counter-num.bounce {
+      animation: bounce 0.25s ease;
+    }
+    @keyframes bounce {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .counter-code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      color: #6a1b9a;
+      margin-top: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .counter-code.show { opacity: 1; }
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* free play section */
+    .vars-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    .vars-table th {
+      background: #eceff1;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      font-weight: 700;
+      color: #546e7a;
+    }
+    .vars-table td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #eceff1;
+      font-family: 'Courier New', monospace;
+    }
+    .vars-table tr:last-child td { border-bottom: none; }
+    .tag-varname { color: #1565c0; font-weight: 700; }
+    .tag-value   { color: #2e7d32; font-weight: 700; }
+    .empty-hint  { color: #aaa; font-size: 0.9rem; padding: 1rem; text-align: center; }
+
+    /* code block */
+    .code-block {
+      background: #263238;
+      color: #cfd8dc;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .kw  { color: #80cbc4; }
+    .str { color: #c5e1a5; }
+    .num { color: #ffcc02; }
+    .cmt { color: #78909c; }
+
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 0.3rem;
+    }
+
+    @media (max-width: 480px) {
+      .concept-row { flex-direction: column; }
+      .concept-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📦 へんすうをたいけんしよう！</h1>
+  <p>へんすう（変数）ってなに？じぶんで動かして体感してみよう</p>
+</header>
+
+<div class="container">
+
+  <!-- ① 概念説明 -->
+  <div class="concept">
+    <h2>📦 へんすうは「なまえのついたはこ」！</h2>
+    <div class="concept-row">
+      <div class="concept-box">あなたのなまえ<br><small>（データ）</small></div>
+      <div class="concept-arrow">➡️</div>
+      <div class="concept-box" style="background:#e3f2fd;border-color:#1976d2;color:#0d47a1;">
+        <strong>「はこ」</strong><br><small>変数 = 入れ物</small>
+      </div>
+      <div class="concept-arrow">➡️</div>
+      <div class="concept-box" style="background:#e8f5e9;border-color:#43a047;color:#1b5e20;">
+        がめんに<br>ひょうじ！
+      </div>
+    </div>
+    <p style="margin-top:1rem;font-size:0.9rem;color:#888;">プログラムは「箱」にデータを入れて、あとから取り出して使うんだよ</p>
+  </div>
+
+  <!-- ② なまえ変数 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fff3e0;">🙋</div>
+      <div>
+        <h2 style="color:#e65100;">なまえを変数に入れてみよう</h2>
+        <div class="sub">「なまえ」という箱に、あなたのなまえをしまうよ</div>
+      </div>
+    </div>
+
+    <!-- step labels -->
+    <div class="flow">
+      <div class="flow-step" id="step-name-1">① 入力</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-name-2">② 代入（=）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-name-3">③ 変数の中身</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-name-4">④ 画面表示</div>
+    </div>
+
+    <div class="step-label">① あなたのなまえを入れてね</div>
+    <div class="input-row">
+      <input type="text" id="nameInput" placeholder="たろう" maxlength="20" />
+      <button class="btn btn-orange" onclick="assignName()">📥 変数に入れる！</button>
+    </div>
+
+    <div class="step-label">③ 変数の箱の中身</div>
+    <div class="var-display" id="nameVarBox">
+      <div class="var-label">なまえ</div>
+      <div class="var-eq">&nbsp;=&nbsp;</div>
+      <div class="var-value" id="nameVarValue"><span style="color:#aaa;font-size:0.85rem;">まだ空っぽ…</span></div>
+    </div>
+
+    <div class="step-label">④ 画面に表示するとこんな感じ</div>
+    <div class="output-bubble" id="nameOutput">
+      <span style="color:#ccc;">👋 ここにメッセージが出るよ</span>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <div class="step-label">プログラムのコード（参考）</div>
+      <div class="code-block"><span class="cmt"># ① 入力を受け取る</span>
+なまえ = input("なまえを入れてください")
+
+<span class="cmt"># ② 変数 「なまえ」 に代入される（=が代入）</span>
+<span class="cmt"># ③ 変数の中身を使って表示する</span>
+<span class="kw">print</span>(<span class="str">"こんにちは、"</span> + なまえ + <span class="str">"さん！"</span>)</div>
+    </div>
+  </div>
+
+  <!-- ③ +1カウンター -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f3e5f5;">🔢</div>
+      <div>
+        <h2 style="color:#6a1b9a;">+1 カウンター変数</h2>
+        <div class="sub">ボタンを押すたびに「count」の中身が変わるよ！</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step" id="step-cnt-1">① count = 0</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-cnt-2">② ボタン押す</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-cnt-3">③ count = count + 1</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" id="step-cnt-4">④ 表示更新</div>
+    </div>
+
+    <div class="counter-display">
+      <div class="step-label">変数 count の中身</div>
+      <div class="counter-num" id="counterNum">0</div>
+      <div class="counter-code" id="counterCode">count = count + 1</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="increment()">＋１</button>
+      <button class="btn btn-gray" onclick="resetCounter()">🔄 リセット</button>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <div class="step-label">プログラムのコード（参考）</div>
+      <div class="code-block"><span class="kw">count</span> = <span class="num">0</span>           <span class="cmt"># ① 最初は 0</span>
+
+<span class="cmt"># ボタンを押すたびにこれが実行される</span>
+<span class="kw">count</span> = <span class="kw">count</span> + <span class="num">1</span>   <span class="cmt"># ③ 今の値に 1 を足して、また入れる</span>
+<span class="kw">print</span>(<span class="kw">count</span>)         <span class="cmt"># ④ 表示</span></div>
+    </div>
+  </div>
+
+  <!-- ④ じぶんで変数を作ろう -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#e3f2fd;">🧪</div>
+      <div>
+        <h2 style="color:#0d47a1;">じぶんで変数を作ってみよう！</h2>
+        <div class="sub">好きな名前の箱を作って、好きな値を入れてみよう</div>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="freeVarName" placeholder="変数の名前（例：ねこ）" maxlength="16" style="flex:1;" />
+      <span style="align-self:center;font-size:1.3rem;font-weight:900;color:#555;">=</span>
+      <input type="text" id="freeVarValue" placeholder="値（例：みけ）" maxlength="30" style="flex:1;" />
+      <button class="btn btn-green" onclick="addFreeVar()">📥 追加！</button>
+    </div>
+    <div id="freeVarError" style="color:#e53935;font-size:0.85rem;min-height:1.2em;margin-top:0.2rem;"></div>
+
+    <div id="freeVarsContainer">
+      <div class="empty-hint" id="freeVarEmpty">まだ変数がないよ。上で作ってみよう！</div>
+    </div>
+
+    <div id="freeVarCodeBlock" style="display:none;margin-top:1rem;">
+      <div class="step-label">いまのプログラム</div>
+      <div class="code-block" id="freeVarCode"></div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <div style="text-align:center;padding:2rem 0;color:#aaa;font-size:0.85rem;">
+    <p>🎉 変数のきほんをマスターしたね！</p>
+    <p style="margin-top:0.3rem;">次は「くりかえし（ループ）」や「もし〜なら（if文）」を学んでみよう</p>
+  </div>
+
+</div>
+
+<script>
+  let count = 0;
+  const freeVars = {};
+
+  function highlightStep(prefix, num, duration) {
+    const ids = [1,2,3,4];
+    ids.forEach(i => {
+      const el = document.getElementById(prefix + i);
+      if (el) el.classList.remove('active');
+    });
+    let cur = 1;
+    const tick = () => {
+      if (cur > num) return;
+      const el = document.getElementById(prefix + cur);
+      if (el) el.classList.add('active');
+      cur++;
+      if (cur <= num) setTimeout(tick, 280);
+    };
+    tick();
+  }
+
+  function assignName() {
+    const val = document.getElementById('nameInput').value.trim();
+    const display = val || '（なし）';
+    highlightStep('step-name-', 4, 1200);
+    const box = document.getElementById('nameVarBox');
+    const valueEl = document.getElementById('nameVarValue');
+    const output = document.getElementById('nameOutput');
+    box.classList.add('active');
+    valueEl.textContent = '"' + display + '"';
+    valueEl.classList.remove('flash');
+    void valueEl.offsetWidth;
+    valueEl.classList.add('flash');
+    if (val) {
+      output.innerHTML = '👋 こんにちは、<strong>' + escHtml(val) + '</strong>さん！';
+    } else {
+      output.innerHTML = '👋 なまえを入力してからボタンを押してみよう！';
+    }
+  }
+
+  function increment() {
+    highlightStep('step-cnt-', 4, 900);
+    count++;
+    const el = document.getElementById('counterNum');
+    el.textContent = count;
+    el.classList.remove('bounce');
+    void el.offsetWidth;
+    el.classList.add('bounce');
+    const code = document.getElementById('counterCode');
+    code.classList.remove('show');
+    void code.offsetWidth;
+    code.textContent = 'count = ' + (count - 1) + ' + 1  →  count = ' + count;
+    code.classList.add('show');
+  }
+
+  function resetCounter() {
+    count = 0;
+    document.getElementById('counterNum').textContent = '0';
+    document.getElementById('counterCode').classList.remove('show');
+    [1,2,3,4].forEach(i => {
+      const el = document.getElementById('step-cnt-' + i);
+      if (el) el.classList.remove('active');
+    });
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function addFreeVar() {
+    const nameEl = document.getElementById('freeVarName');
+    const valEl  = document.getElementById('freeVarValue');
+    const errEl  = document.getElementById('freeVarError');
+    const name = nameEl.value.trim();
+    const val  = valEl.value.trim();
+    errEl.textContent = '';
+    if (!name) { errEl.textContent = '変数の名前を入れてね！'; return; }
+    if (!/^[ぁ-んァ-ヶー一-龠a-zA-Z_][ぁ-んァ-ヶー一-龠a-zA-Z0-9_]*$/.test(name)) {
+      errEl.textContent = '変数名は文字からはじめてね（スペース・記号はNG）';
+      return;
+    }
+    freeVars[name] = val || '（空）';
+    nameEl.value = '';
+    valEl.value = '';
+    renderFreeVars();
+  }
+
+  function deleteFreeVar(name) {
+    delete freeVars[name];
+    renderFreeVars();
+  }
+
+  function renderFreeVars() {
+    const container = document.getElementById('freeVarsContainer');
+    const emptyEl   = document.getElementById('freeVarEmpty');
+    const codeBlock = document.getElementById('freeVarCodeBlock');
+    const codeEl    = document.getElementById('freeVarCode');
+    const keys = Object.keys(freeVars);
+    if (keys.length === 0) {
+      container.innerHTML = '<div class="empty-hint" id="freeVarEmpty">まだ変数がないよ。上で作ってみよう！</div>';
+      codeBlock.style.display = 'none';
+      return;
+    }
+    let html = '<table class="vars-table"><thead><tr><th>変数名（はこのなまえ）</th><th>値（中身）</th><th></th></tr></thead><tbody>';
+    keys.forEach(k => {
+      html += `<tr>
+        <td><span class="tag-varname">${escHtml(k)}</span></td>
+        <td><span class="tag-value">"${escHtml(freeVars[k])}"</span></td>
+        <td><button class="btn btn-gray" style="padding:0.25rem 0.6rem;font-size:0.8rem;" onclick="deleteFreeVar('${escHtml(k)}')">削除</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+    let code = '';
+    keys.forEach(k => {
+      code += k + ' = "' + freeVars[k] + '"\n';
+    });
+    code += '\n';
+    keys.forEach(k => {
+      code += 'print(' + k + ')  # → "' + freeVars[k] + '" と表示される\n';
+    });
+    codeEl.textContent = code;
+    codeBlock.style.display = 'block';
+  }
+
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') assignName();
+  });
+  document.getElementById('freeVarValue').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addFreeVar();
+  });
+</script>
+</body>
+</html>
