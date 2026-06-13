@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>もじ連結をたいけんしよう！</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Hiragino Kaku Gothic ProN','BIZ UDPGothic','Noto Sans JP',sans-serif;background:#f0f4ff;color:#333;padding-bottom:3rem}
+    header{background:#6c5ce7;color:white;padding:1.5rem 1rem;text-align:center}
+    header h1{font-size:clamp(1.3rem,5vw,2.2rem);font-weight:900;line-height:1.3}
+    header p{font-size:.88rem;margin-top:.4rem;opacity:.85}
+    .container{max-width:760px;margin:0 auto;padding:0 1rem}
+    .section{background:white;border-radius:20px;padding:1.5rem;margin:1.5rem 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+    .sec-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:1rem}
+    .sec-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+    .sec-head h2{font-size:1.1rem;font-weight:900}
+    .sec-head .sub{font-size:.78rem;color:#888;margin-top:2px}
+    .voice-btn{display:inline-flex;align-items:center;gap:6px;background:#6c5ce7;color:white;border:none;border-radius:20px;padding:6px 16px;font-size:.82rem;font-weight:700;cursor:pointer;margin-bottom:1rem;transition:opacity .2s}
+    .voice-btn.active{background:#a29bfe;animation:pulse 1.2s ease infinite}
+    @keyframes pulse{50%{opacity:.65}}
+    .var-tag{display:inline-flex;border-radius:8px;overflow:hidden;border:2px solid #0984e3;font-family:monospace;font-size:.88rem;vertical-align:middle;margin:2px}
+    .var-tag .vn{background:#0984e3;color:white;padding:3px 7px;font-weight:700}
+    .var-tag .vv{background:#e3f2fd;color:#0d47a1;padding:3px 7px;font-weight:700}
+    .lit-tag{display:inline-block;background:#fff8f0;border:2px solid #e17055;border-radius:8px;padding:3px 8px;font-family:monospace;font-size:.88rem;color:#bf360c;font-weight:700;vertical-align:middle;margin:2px}
+    .plus-tag{display:inline-block;color:#2e7d32;font-size:1.1rem;font-weight:900;vertical-align:middle;font-family:monospace;margin:0 3px}
+    .result-tag{display:inline-block;background:#e8f5e9;border:2px solid #43a047;border-radius:8px;padding:4px 10px;font-family:monospace;font-size:.9rem;color:#1b5e20;font-weight:700;margin:2px}
+    .concat-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 0}
+    .danger-section{background:#fff5f5;border:3px solid #e53935;border-radius:16px;padding:1.2rem;margin:.75rem 0}
+    .danger-section h3{color:#c62828;font-size:1rem;margin-bottom:.75rem}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.75rem 0}
+    .cmp-col{border-radius:12px;padding:12px;text-align:center}
+    .cmp-ng{background:#ffebee;border:2px solid #e57373}
+    .cmp-ok{background:#e8f5e9;border:2px solid #66bb6a}
+    .cmp-label{font-size:.75rem;font-weight:700;margin-bottom:6px}
+    .cmp-ng .cmp-label{color:#c62828}
+    .cmp-ok .cmp-label{color:#2e7d32}
+    .cmp-char{font-family:monospace;font-size:2.4rem;font-weight:900;line-height:1.2}
+    .cmp-ng .cmp-char{color:#c62828}
+    .cmp-ok .cmp-char{color:#2e7d32}
+    .cmp-note{font-size:.7rem;margin-top:4px}
+    .cmp-ng .cmp-note{color:#b71c1c}
+    .cmp-ok .cmp-note{color:#1b5e20}
+    .checker-box{background:#f9f9f9;border-radius:12px;padding:1rem;margin:.75rem 0}
+    .checker-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+    .checker-q{font-size:.85rem;font-weight:700;min-width:150px}
+    .checker-input{width:52px;text-align:center;font-size:1.4rem;font-family:monospace;padding:3px;border:2px solid #ccc;border-radius:8px;outline:none}
+    .checker-input.ok-in{border-color:#43a047;background:#e8f5e9}
+    .checker-input.ng-in{border-color:#e53935;background:#ffebee}
+    .checker-msg{font-size:.82rem;font-weight:700}
+    .checker-msg.ok-m{color:#2e7d32}
+    .checker-msg.ng-m{color:#c62828}
+    .key-tip{background:#e8eaf6;border-radius:10px;padding:10px 14px;font-size:.82rem;color:#3949ab;margin:.75rem 0}
+    kbd{background:#3949ab;color:white;border-radius:4px;padding:1px 6px;font-size:.78rem;font-family:monospace}
+    .ex-title{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+    .ex-num{width:28px;height:28px;background:#6c5ce7;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;flex-shrink:0}
+    .ex-title h3{font-size:1rem;font-weight:900}
+    .code-line{font-family:monospace;font-size:.9rem;background:#263238;color:#cfd8dc;border-radius:8px;padding:8px 12px;margin:6px 0;display:flex;align-items:center;flex-wrap:wrap;gap:3px;line-height:2.2}
+    .ck{color:#80cbc4}.cs{color:#c5e1a5}.cv{color:#82b1ff}.cm{color:#78909c}
+    .blank-in{display:inline-block;width:38px;text-align:center;font-family:monospace;font-size:.9rem;padding:1px 4px;border:2px dashed #607d8b;border-radius:5px;background:transparent;color:#fff;outline:none}
+    .blank-in.b-ok{border-color:#66bb6a;border-style:solid;background:rgba(102,187,106,.15);color:#66bb6a}
+    .blank-in.b-ng{border-color:#ef5350;border-style:solid;background:rgba(239,83,80,.15);color:#ef5350}
+    .err-hint{font-size:.75rem;color:#ef9a9a;margin:0 0 6px 2px;min-height:1.1em}
+    .blocks-area{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#f5f5f5;border-radius:12px;min-height:50px}
+    .blk{padding:5px 12px;border-radius:8px;font-family:monospace;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .1s,opacity .2s;border:2px solid transparent;user-select:none}
+    .blk:hover{transform:scale(1.06)}
+    .blk:active{transform:scale(0.96)}
+    .blk.used{opacity:.3;pointer-events:none}
+    .blk-v{background:#e3f2fd;color:#0d47a1;border-color:#0984e3}
+    .blk-l{background:#fff8f0;color:#bf360c;border-color:#e17055}
+    .formula-area{min-height:46px;background:#fafafa;border:2px dashed #aaa;border-radius:12px;padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-family:monospace;margin:.5rem 0}
+    .fp{padding:3px 8px;border-radius:5px;font-size:.88rem;font-weight:700}
+    .fp-v{background:#e3f2fd;color:#0d47a1}
+    .fp-l{background:#fff8f0;color:#bf360c}
+    .fp-p{color:#2e7d32;font-size:1rem;padding:0 2px}
+    .result-preview{background:#e8f5e9;border:2px solid #43a047;border-radius:10px;padding:7px 12px;font-family:monospace;font-weight:700;color:#1b5e20;margin:.5rem 0;min-height:36px}
+    .p-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+    .p-label{font-size:.82rem;font-weight:700;min-width:86px;color:#555}
+    .p-input{flex:1;padding:6px 10px;font-size:.9rem;border:2px solid #ddd;border-radius:8px;outline:none}
+    .p-input:focus{border-color:#6c5ce7}
+    .code-block{background:#263238;color:#cfd8dc;border-radius:10px;padding:12px 14px;font-family:monospace;font-size:.82rem;overflow-x:auto;margin:.75rem 0;line-height:1.7}
+    .profile-result{background:#f3e5f5;border:2px solid #9c27b0;border-radius:12px;padding:10px 14px;font-size:1rem;font-weight:700;color:#4a148c;margin:.5rem 0;min-height:40px}
+    .btn{padding:7px 16px;border:none;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .1s}
+    .btn:active{transform:scale(.95)}
+    .btn-g{background:#90a4ae;color:white}
+    .fb{font-size:.95rem;font-weight:700;min-height:1.4em;padding:4px 0}
+    .fb-ok{color:#2e7d32}
+    .fb-ng{color:#c62828}
+    .score-badge{background:#6c5ce7;color:white;border-radius:20px;padding:4px 16px;font-weight:700;font-size:.9rem;display:inline-block;margin-top:6px}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔗 もじ連結をたいけんしよう！</h1>
+  <p>小学5年生向け・変数と定数をプラスでつなごう</p>
+  <button class="voice-btn" id="btn-intro" onclick="playVoice('intro',this)" style="margin-top:.8rem">
+    🔊 まず音声で説明を聞こう！
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- 変数と定数の復習 -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">📦</div>
+      <div><h2>変数と定数のちがい</h2><div class="sub">もう一度確認しておこう</div></div>
+    </div>
+    <button class="voice-btn" onclick="playVoice('hensuu',this)">🔊 説明を聞く</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:#e3f2fd;border:2px solid #0984e3;border-radius:14px;padding:1rem;text-align:center">
+        <div style="font-size:1.4rem;margin-bottom:6px">📦</div>
+        <div style="font-weight:900;color:#0d47a1;font-size:.95rem">変数（へんすう）</div>
+        <div style="font-size:.75rem;color:#1565c0;margin:4px 0">中身が変わる箱</div>
+        <div class="var-tag" style="margin-top:8px"><div class="vn">なまえ</div><div class="vv">"たろう"</div></div>
+        <div style="font-size:.72rem;color:#555;margin-top:6px">別の人のとき→ "はなこ"</div>
+      </div>
+      <div style="background:#fff8f0;border:2px solid #e17055;border-radius:14px;padding:1rem;text-align:center">
+        <div style="font-size:1.4rem;margin-bottom:6px">🔒</div>
+        <div style="font-weight:900;color:#bf360c;font-size:.95rem">定数・リテラル</div>
+        <div style="font-size:.75rem;color:#d84315;margin:4px 0">そのまま書く文字</div>
+        <div class="lit-tag" style="margin-top:8px">"こんにちは、"</div>
+        <div style="font-size:.72rem;color:#555;margin-top:6px">いつも同じ文字</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文字連結デモ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">🔗</div>
+      <div><h2>+ でつなぐ！もじ連結</h2><div class="sub">変数と定数を半角の + でくっつけよう</div></div>
+    </div>
+    <button class="voice-btn" onclick="playVoice('concat',this)">🔊 説明を聞く</button>
+    <div style="background:#f9f9f9;border-radius:14px;padding:1rem;margin:.5rem 0">
+      <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">変数の中身</div>
+      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">"たろう"</div></div>
+      <div class="var-tag" style="margin-left:8px"><div class="vn">がくねん</div><div class="vv">"5"</div></div>
+      <div style="font-size:.75rem;font-weight:700;color:#888;margin:10px 0 6px">式（しき）</div>
+      <div class="concat-row">
+        <div class="lit-tag">"こんにちは、"</div><div class="plus-tag">+</div>
+        <div class="var-tag"><div class="vn">なまえ</div></div><div class="plus-tag">+</div>
+        <div class="lit-tag">"さんは"</div><div class="plus-tag">+</div>
+        <div class="var-tag"><div class="vn">がくねん</div></div><div class="plus-tag">+</div>
+        <div class="lit-tag">"年生です！"</div>
+      </div>
+      <div style="font-size:.75rem;font-weight:700;color:#888;margin:10px 0 4px">結果</div>
+      <div class="result-tag">"こんにちは、たろうさんは5年生です！"</div>
+    </div>
+    <div style="margin-top:.75rem">
+      <div style="font-size:.78rem;font-weight:700;color:#888;margin-bottom:6px">名前と学年を変えてみよう</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="demo-name" type="text" maxlength="10" placeholder="たろう" style="width:110px;padding:6px 10px;font-size:.9rem;border:2px solid #ccc;border-radius:8px;outline:none" oninput="updateDemo()">
+        <input id="demo-grade" type="text" maxlength="2" placeholder="5" style="width:55px;padding:6px 10px;font-size:.9rem;border:2px solid #ccc;border-radius:8px;outline:none" oninput="updateDemo()">
+        <span style="font-size:.8rem;color:#888">年生</span>
+      </div>
+      <div class="result-tag" id="demo-result" style="margin-top:8px;display:block">"こんにちは、たろうさんは5年生です！"</div>
+    </div>
+  </div>
+
+  <!-- 半角の大切さ -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">⚠️</div>
+      <div><h2 style="color:#c62828">半角と全角の落とし穴</h2><div class="sub">エラーの原因 第1位！ここ超重要</div></div>
+    </div>
+    <button class="voice-btn" onclick="playVoice('hanKaku',this)">🔊 ここ重要！音声で聞こう</button>
+
+    <div class="danger-section">
+      <h3>⚠️ プラスとダブルクォートは 半角 で書かないとエラー！</h3>
+      <div class="compare-grid">
+        <div class="cmp-col cmp-ng">
+          <div class="cmp-label">❌ 全角（エラー）</div>
+          <div class="cmp-char">＋</div>
+          <div class="cmp-note">全角プラス<br>プログラムでは使えない</div>
+        </div>
+        <div class="cmp-col cmp-ok">
+          <div class="cmp-label">✅ 半角（OK！）</div>
+          <div class="cmp-char">+</div>
+          <div class="cmp-note">半角プラス<br>これを使おう</div>
+        </div>
+        <div class="cmp-col cmp-ng">
+          <div class="cmp-label">❌ 全角（エラー）</div>
+          <div class="cmp-char" style="font-size:1.5rem">"テキスト"</div>
+          <div class="cmp-note">全角クォート<br>プログラムでは使えない</div>
+        </div>
+        <div class="cmp-col cmp-ok">
+          <div class="cmp-label">✅ 半角（OK！）</div>
+          <div class="cmp-char" style="font-size:1.5rem">"テキスト"</div>
+          <div class="cmp-note">半角クォート<br>これを使おう</div>
+        </div>
+      </div>
+      <div class="key-tip">
+        <strong style="display:block;margin-bottom:4px">💡 半角で入力するコツ</strong>
+        Mac: <kbd>英数</kbd> キーを押してから入力 ／ Windows: <kbd>半角/全角</kbd> キーを押してから入力<br>
+        <span style="display:block;margin-top:4px">ローマ字入力（英数モード）で打つと + は自動で半角になるよ！</span>
+      </div>
+    </div>
+
+    <div class="checker-box">
+      <div style="font-size:.88rem;font-weight:700;margin-bottom:8px">🧪 実際に打って確かめよう！</div>
+      <div class="checker-row">
+        <div class="checker-q">① 半角の + を打つ</div>
+        <input class="checker-input" id="chk-plus" maxlength="1" placeholder="+" oninput="checkPlus()">
+        <div class="checker-msg" id="chk-plus-msg"></div>
+      </div>
+      <div class="checker-row">
+        <div class="checker-q">② 半角の " を打つ</div>
+        <input class="checker-input" id="chk-quote" maxlength="1" placeholder='"' oninput="checkQuote()">
+        <div class="checker-msg" id="chk-quote-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演習1: 穴埋め -->
+  <div class="section">
+    <div class="ex-title"><div class="ex-num">1</div><h3>穴埋め：半角の + を入れよう</h3></div>
+    <div style="font-size:.82rem;color:#666;margin-bottom:.75rem">点線のマスに半角の <code>+</code> を1文字ずつ入力しよう。半角で打てたら緑になるよ！全角だと赤になる。</div>
+
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:2px">Q1</div>
+    <div class="code-line">
+      <span class="ck">print</span>(<span class="cs">"こんにちは、"</span>
+      <input class="blank-in" id="b1" maxlength="1" oninput="chkB('b1','h1')">
+      <span class="cv">namae</span>)
+    </div>
+    <div class="err-hint" id="h1"></div>
+
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:2px">Q2</div>
+    <div class="code-line">
+      message = <span class="cv">nenrei</span>
+      <input class="blank-in" id="b2" maxlength="1" oninput="chkB('b2','h2')">
+      <span class="cs">"さいです"</span>
+    </div>
+    <div class="err-hint" id="h2"></div>
+
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:2px">Q3（2か所あるよ）</div>
+    <div class="code-line">
+      <span class="ck">print</span>(<span class="cv">gakkou</span>
+      <input class="blank-in" id="b3" maxlength="1" oninput="chkB('b3','h3')">
+      <span class="cs">"の"</span>
+      <input class="blank-in" id="b4" maxlength="1" oninput="chkB('b4','h3')">
+      <span class="cv">gakunen</span>
+      <span class="cs">"年生"</span>)
+    </div>
+    <div class="err-hint" id="h3"></div>
+
+    <div class="fb" id="ex1-fb"></div>
+    <div id="ex1-score" style="display:none"><span class="score-badge" id="ex1-st"></span></div>
+  </div>
+
+  <!-- 演習2: ブロックビルダー -->
+  <div class="section">
+    <div class="ex-title"><div class="ex-num">2</div><h3>ブロックをクリックして文章を作ろう</h3></div>
+    <div style="font-size:.82rem;color:#666;margin-bottom:.75rem">ブロックを正しい順番にクリックして、目標の文を作ろう</div>
+
+    <div style="background:#f0f4ff;border-radius:12px;padding:10px;margin-bottom:.75rem">
+      <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">変数の中身</div>
+      <div class="var-tag"><div class="vn">なまえ</div><div class="vv">"みき"</div></div>
+      <div class="var-tag" style="margin-left:6px"><div class="vn">がっこう</div><div class="vv">"さくら小学校"</div></div>
+      <div class="var-tag" style="margin-left:6px"><div class="vn">がくねん</div><div class="vv">"5"</div></div>
+    </div>
+    <div style="background:#f5f5f5;border-radius:12px;padding:10px;margin-bottom:.75rem">
+      <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:4px">目標の文字列</div>
+      <div class="result-tag">"みきさんはさくら小学校の5年生です。"</div>
+    </div>
+
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:6px">使えるブロック（クリックして追加）</div>
+    <div class="blocks-area" id="blks">
+      <div class="blk blk-v" id="blk-0" onclick="addBlk('なまえ','みき','v',0)">なまえ</div>
+      <div class="blk blk-l" id="blk-1" onclick="addBlk('&quot;さんは&quot;','さんは','l',1)">"さんは"</div>
+      <div class="blk blk-v" id="blk-2" onclick="addBlk('がっこう','さくら小学校','v',2)">がっこう</div>
+      <div class="blk blk-l" id="blk-3" onclick="addBlk('&quot;の&quot;','の','l',3)">"の"</div>
+      <div class="blk blk-v" id="blk-4" onclick="addBlk('がくねん','5','v',4)">がくねん</div>
+      <div class="blk blk-l" id="blk-5" onclick="addBlk('&quot;年生です。&quot;','年生です。','l',5)">"年生です。"</div>
+    </div>
+
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin:.75rem 0 4px">組み立てた式</div>
+    <div class="formula-area" id="ex2-formula"><span style="color:#aaa;font-size:.82rem">ブロックをクリックして追加しよう</span></div>
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:4px">結果</div>
+    <div class="result-preview" id="ex2-result"></div>
+    <div class="fb" id="ex2-fb"></div>
+    <button class="btn btn-g" onclick="resetEx2()" style="margin-top:.5rem">🔄 やり直す</button>
+  </div>
+
+  <!-- 演習3: プロフィール -->
+  <div class="section">
+    <div class="ex-title"><div class="ex-num">3</div><h3>じぶんのプロフィール文を作ろう！</h3></div>
+    <div style="font-size:.82rem;color:#666;margin-bottom:.75rem">入力するとPythonコードとメッセージが自動で生成されるよ</div>
+    <div id="profile-inputs">
+      <div class="p-row"><div class="p-label">なまえ</div><input class="p-input" id="p-name" maxlength="12" placeholder="みき" oninput="updateProfile()"></div>
+      <div class="p-row"><div class="p-label">がくねん</div><input class="p-input" id="p-grade" maxlength="2" placeholder="5" style="max-width:80px" oninput="updateProfile()"><span style="font-size:.82rem;color:#888;margin-left:4px">年生</span></div>
+      <div class="p-row"><div class="p-label">すきな教科</div><input class="p-input" id="p-subject" maxlength="10" placeholder="算数" oninput="updateProfile()"></div>
+      <div class="p-row"><div class="p-label">すきな食べ物</div><input class="p-input" id="p-food" maxlength="10" placeholder="ラーメン" oninput="updateProfile()"></div>
+    </div>
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin:.75rem 0 4px">生成されたPythonコード</div>
+    <div class="code-block" id="profile-code"></div>
+    <div style="font-size:.75rem;font-weight:700;color:#888;margin-bottom:4px">出力されるメッセージ</div>
+    <div class="profile-result" id="profile-result"></div>
+  </div>
+
+  <div style="text-align:center;padding:2rem 0;color:#aaa;font-size:.82rem">
+    <p>🎉 もじ連結をマスターしたね！</p>
+    <p style="margin-top:4px">次は「くりかえし（for文）」に挑戦しよう</p>
+  </div>
+</div>
+
+<script>
+const SCRIPTS={
+  intro:'みなさん、こんにちは！今日は、文字連結を学びましょう。文字連結とは、変数やリテラルをプラス記号でつなぎ合わせることです。たとえば、変数のなまえに、たろうが入っているとき。こんにちは、プラス、なまえと書くと、こんにちはたろうという文字ができます。大切なポイントがあります！プラス記号と、文字を囲むダブルクォーテーションは、かならず半角で書かないといけません。全角で書いてしまうと、プログラムがエラーになります。一緒に練習していきましょう！',
+  hensuu:'変数は、中身が変わる箱です。なまえという変数には今日はたろうが入っていますが、別の人のときはちがう名前になります。一方、ダブルクォーテーションで囲んだ文字、こんにちはとか、さんとかは、リテラルといいます。書いた通りの文字です。変数とリテラルをプラスでつなぐのが、文字連結です。',
+  concat:'文字連結は、プラス記号でつなぎます。こんにちはカンマ、プラス、なまえ、プラス、さんと書くと、それぞれの文字が一つにつながります。プラスの前後にスペースを入れても入れなくても結果は同じですが、スペースを入れると読みやすくなります。',
+  hanKaku:'半角と全角の違いをしっかり覚えましょう。キーボードには見た目のにた文字が2種類あります。プログラムで使うプラスは、細い半角のプラスです。全角のプラスはエラーになります。ダブルクォーテーションも同じで、半角のものを使います。日本語入力モードのまま打つと全角になりやすいので、必ず英数モードにしてから入力しましょう。Macなら英数キー、Windowsなら半角全角キーです！',
+};
+
+let voices=[];
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged=()=>{voices=window.speechSynthesis.getVoices()};
+  setTimeout(()=>{voices=window.speechSynthesis.getVoices()},200);
+}
+let activeBtn=null;
+function playVoice(key,btn){
+  if(!window.speechSynthesis){alert('このブラウザでは音声が使えません');return}
+  window.speechSynthesis.cancel();
+  if(activeBtn){activeBtn.classList.remove('active');activeBtn.textContent=activeBtn._orig;activeBtn._handler&&(activeBtn.onclick=activeBtn._handler)}
+  const u=new SpeechSynthesisUtterance(SCRIPTS[key]);
+  u.lang='ja-JP';u.rate=0.88;u.pitch=1.05;
+  const jv=voices.find(v=>v.lang.startsWith('ja'));
+  if(jv)u.voice=jv;
+  btn._orig=btn.textContent;
+  btn._handler=btn.onclick;
+  btn.classList.add('active');
+  btn.textContent='🔊 話し中… (クリックで停止)';
+  activeBtn=btn;
+  btn.onclick=()=>{window.speechSynthesis.cancel();btn.classList.remove('active');btn.textContent=btn._orig;btn.onclick=btn._handler;activeBtn=null};
+  u.onend=()=>{if(activeBtn===btn){btn.classList.remove('active');btn.textContent=btn._orig;btn.onclick=btn._handler;activeBtn=null}};
+  window.speechSynthesis.speak(u);
+}
+
+function updateDemo(){
+  const n=document.getElementById('demo-name').value||'たろう';
+  const g=document.getElementById('demo-grade').value||'5';
+  document.getElementById('demo-result').textContent='"こんにちは、'+n+'さんは'+g+'年生です！"';
+}
+
+function checkPlus(){
+  const el=document.getElementById('chk-plus'),msg=document.getElementById('chk-plus-msg'),v=el.value;
+  if(!v){el.className='checker-input';msg.textContent='';return}
+  const c=v.charCodeAt(0);
+  if(c===43){el.className='checker-input ok-in';msg.className='checker-msg ok-m';msg.textContent='✅ せいかい！半角の + だよ'}
+  else if(c===65291){el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ それは全角の ＋ だよ。英数モードで打ってみよう'}
+  else{el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ + を1文字打ってみよう'}
+}
+function checkQuote(){
+  const el=document.getElementById('chk-quote'),msg=document.getElementById('chk-quote-msg'),v=el.value;
+  if(!v){el.className='checker-input';msg.textContent='';return}
+  const c=v.charCodeAt(0);
+  if(c===34){el.className='checker-input ok-in';msg.className='checker-msg ok-m';msg.textContent='✅ せいかい！半角の " だよ'}
+  else if(c===8220||c===8221||c===65282||c===12300||c===12301){el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ 全角クォートだよ。英数モードで打ってみよう'}
+  else{el.className='checker-input ng-in';msg.className='checker-msg ng-m';msg.textContent='❌ " を1文字打ってみよう'}
+}
+
+function chkB(id,hintId){
+  const el=document.getElementById(id),h=document.getElementById(hintId),v=el.value;
+  if(!v){el.className='blank-in';h.textContent='';updateEx1Score();return}
+  const c=v.charCodeAt(0);
+  if(c===43){el.className='blank-in b-ok';h.textContent=''}
+  else if(c===65291){el.className='blank-in b-ng';h.textContent='↑ 全角の ＋ だよ。英数モードで打ってみよう！'}
+  else{el.className='blank-in b-ng';h.textContent='↑ + （プラス）を1文字入れよう'}
+  updateEx1Score();
+}
+function updateEx1Score(){
+  const ok=['b1','b2','b3','b4'].filter(i=>document.getElementById(i).className.includes('b-ok')).length;
+  const fb=document.getElementById('ex1-fb'),sc=document.getElementById('ex1-score'),st=document.getElementById('ex1-st');
+  if(ok===4){fb.className='fb fb-ok';fb.textContent='🎉 全部せいかい！半角でバッチリ！';sc.style.display='block';st.textContent='スコア: 4 / 4 ⭐'}
+  else if(ok>0){fb.className='fb fb-ng';fb.textContent=ok+' / 4 正解。残りも半角 + を入れよう';sc.style.display='none'}
+  else{fb.textContent='';sc.style.display='none'}
+}
+
+const EX2_TARGET='みきさんはさくら小学校の5年生です。';
+let ex2Pieces=[];
+function addBlk(label,value,type,idx){
+  ex2Pieces.push({label,value,type});
+  document.getElementById('blk-'+idx).classList.add('used');
+  renderEx2();
+}
+function renderEx2(){
+  const fa=document.getElementById('ex2-formula'),rp=document.getElementById('ex2-result'),fb=document.getElementById('ex2-fb');
+  if(!ex2Pieces.length){fa.innerHTML='<span style="color:#aaa;font-size:.82rem">ブロックをクリックして追加しよう</span>';rp.textContent='';fb.textContent='';return}
+  fa.innerHTML=ex2Pieces.map((p,i)=>(i?'<span class="fp fp-p">+</span>':'')+'<span class="fp '+(p.type==='v'?'fp-v':'fp-l')+'">'+p.label+'</span>').join('');
+  const result=ex2Pieces.map(p=>p.value).join('');
+  rp.textContent='"'+result+'"';
+  if(result===EX2_TARGET){fb.className='fb fb-ok';fb.textContent='🎉 せいかい！+ でちゃんとつながったね！'}
+  else{fb.textContent=''}
+}
+function resetEx2(){
+  ex2Pieces=[];
+  document.querySelectorAll('#blks .blk').forEach(b=>b.classList.remove('used'));
+  renderEx2();
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function updateProfile(){
+  const n=document.getElementById('p-name').value||'みき';
+  const g=document.getElementById('p-grade').value||'5';
+  const s=document.getElementById('p-subject').value||'算数';
+  const f=document.getElementById('p-food').value||'ラーメン';
+  const msg='こんにちは！わたしは'+n+'です。'+g+'年生で、すきな教科は'+s+'です。すきな食べ物は'+f+'です！';
+  document.getElementById('profile-code').innerHTML=
+    '<span style="color:#78909c"># 変数に代入</span>\n'+
+    '<span style="color:#82b1ff">namae</span>    = <span style="color:#c5e1a5">"'+esc(n)+'"</span>\n'+
+    '<span style="color:#82b1ff">gakunen</span>  = <span style="color:#c5e1a5">"'+esc(g)+'"</span>\n'+
+    '<span style="color:#82b1ff">kamoku</span>   = <span style="color:#c5e1a5">"'+esc(s)+'"</span>\n'+
+    '<span style="color:#82b1ff">tabemono</span> = <span style="color:#c5e1a5">"'+esc(f)+'"</span>\n\n'+
+    '<span style="color:#78909c"># 文字連結して表示（+ は半角！）</span>\n'+
+    '<span style="color:#80cbc4">print</span>(\n'+
+    '    <span style="color:#c5e1a5">"こんにちは！わたしは"</span> + <span style="color:#82b1ff">namae</span> + <span style="color:#c5e1a5">"です。"</span>\n'+
+    '    + <span style="color:#82b1ff">gakunen</span> + <span style="color:#c5e1a5">"年生で、すきな教科は"</span>\n'+
+    '    + <span style="color:#82b1ff">kamoku</span> + <span style="color:#c5e1a5">"です。すきな食べ物は"</span>\n'+
+    '    + <span style="color:#82b1ff">tabemono</span> + <span style="color:#c5e1a5">"です！"</span>\n)';
+  document.getElementById('profile-result').textContent=msg;
+}
+updateProfile();
+updateDemo();
+</script>
+</body>
+</html>
